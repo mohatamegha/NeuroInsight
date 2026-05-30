@@ -8,11 +8,15 @@ from google import genai
 from google.genai import types
 import json
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Load environment variables from .env file
 
 app = Flask(__name__)
 CORS(app)
 
-client = genai.Client(api_key=REMOVED" ")  # 🔥 your key
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY")) 
 
 # Load model once
 model = load_model("model.keras")
